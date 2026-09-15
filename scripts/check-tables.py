@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""
+Fail the build if a source Markdown table did not reach the rendered HTML.
+
+Evidence checklists in this guide are Markdown tables. A prior Astro build
+silently rendered any table indented 4+ spaces as a code block instead of a
+table - this check exists so that regression can never ship again.
+"""
+import pathlib
+import re
+import sys
+
+CONTENT_DIR = pathlib.Path("content")
+PUBLIC_DIR = pathlib.Path("public")
+
+TABLE_HEADER_RE = re.compile(r"^\s{0,3}\|.+\|\s*$")
+TABLE_DIVIDER_RE = re.compile(r"^\s{0,3}\|?[\s:|-]+\|?\s*$")
+
+
+def find_markdown_tables(md_path: pathlib.Path) -> int:
+    lines = md_path.read_text(encoding="utf-8").splitlines()
+    count = 0
+    for i in range(len(lines) - 1):
+        if TABLE_HEADER_RE.match(lines[i]) and TABLE_DIVIDER_RE.match(lines[i + 1]) and "-" in lines[i + 1]:
+            count += 1
+    return count
+
+
+def main() -> int:
+    if not PUBLIC_DIR.exists():
+        print(f"ERROR: {PUBLIC_DIR} does not exist - run `hugo` first.")
+        return 1
+
+    failures = []
+    for md_path in CONTENT_DIR.rglob("*.md"):
+        expected = find_markdown_tables(md_path)
+        if expected == 0:
+            continue
+        rel = md_path.relative_to(CONTENT_DIR).with_suffix("")
+        html_candidates = [
+            PUBLIC_DIR / "docs" / rel.relative_to("docs") / "index.html" if rel.parts[0] == "docs" else None,
+            PUBLIC_DIR / rel / "index.html",
+        ]
+        html_path = next((p for p in html_candidates if p and p.exists()), None)
+        if html_path is None:
+            failures.append(f"{md_path}: no built HTML found to verify against")
+            continue
+        html = html_path.read_text(encoding="utf-8")
+        found = html.count("<table")
+        if found < expected:
+            failures.append(f"{md_path}: expected >= {expected} table(s), found {found} in {html_path}")
+
+    if failures:
+        print("Table rendering check FAILED:")
+        for f in failures:
+            print(f"  - {f}")
+        return 1
+
+    print("Table rendering check passed.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

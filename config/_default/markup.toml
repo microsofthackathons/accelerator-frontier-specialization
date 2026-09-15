@@ -1,0 +1,42 @@
+# -----------------------------------------------------------------------------
+# Markup.
+#
+# Every page in this guide can express an evidence checklist as a Markdown
+# table, so the GitHub Flavoured Markdown `table` extension is the single
+# most important setting in this repository. Do not turn it off.
+# -----------------------------------------------------------------------------
+
+[goldmark]
+  [goldmark.parser]
+    wrapStandAloneImageWithinParagraph = false
+    [goldmark.parser.attribute]
+      block = true
+      title = true
+
+  [goldmark.renderer]
+    # The theme escapes everything it renders itself; raw HTML is allowed so a
+    # page can drop in the occasional custom block.
+    unsafe = true
+    hardWraps = false
+
+  [goldmark.extensions]
+    table = true
+    strikethrough = true
+    linkify = true
+    taskList = true
+    # Off deliberately: the typographer rewrites -- to an en dash, which
+    # mangles command-line flags in the guidance prose.
+    typographer = false
+
+[highlight]
+  noClasses = false
+  lineNumbersInTable = true
+  lineNos = false
+  tabWidth = 2
+  guessSyntax = true
+  codeFences = true
+
+[tableOfContents]
+  startLevel = 2
+  endLevel = 3
+  ordered = false

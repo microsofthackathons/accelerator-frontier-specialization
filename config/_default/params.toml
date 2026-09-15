@@ -1,0 +1,81 @@
+# -----------------------------------------------------------------------------
+# Site parameters. Every key here overrides a default in the theme's own
+# hugo.toml - anything omitted falls back to that default.
+# -----------------------------------------------------------------------------
+
+brand = "Microsoft"
+product = "Frontier Specialization"
+tagline = "Partner enablement for frontier AI and emerging technology engagements"
+description = "Partner enablement guide for the Frontier Advanced Specialization audit and customer engagements."
+keywords = [
+  "frontier AI",
+  "emerging technology",
+  "innovation",
+  "Advanced Specialization",
+  "Microsoft partner",
+  "audit",
+]
+showBrandLogo = true
+colorScheme = "auto"
+showThemeToggle = true
+dateFormat = ":date_long"
+contentWidth = "100ch"
+
+[header]
+  sticky = true
+  showSearch = true
+  showLanguageSwitcher = false
+
+[breadcrumbs]
+  enable = true
+  showCurrent = true
+
+[page]
+  showDate = false
+  showLastmod = true
+  showReadingTime = true
+  showWordCount = false
+  showAuthor = false
+  showTaxonomies = false
+  showPrevNext = true
+  showToc = true
+  tocStartLevel = 2
+  tocEndLevel = 3
+  showShare = true
+  showFeedback = true
+  showEditLink = true
+  editUrl = "https://github.com/microsofthackathons/accelerator-frontier-specialization/edit/main/content"
+  relatedCount = 3
+
+[list]
+  showSummary = true
+  showThumbnail = false
+  summaryLength = 30
+
+[search]
+  enable = true
+  maxResults = 12
+  excludeSections = []
+
+[footer]
+  showPoweredBy = false
+  showThemeToggle = true
+  copyright = "Community-maintained partner enablement content. Not an official Microsoft publication - always verify against the current Microsoft-issued requirements document."
+
+[seo]
+  openGraph = true
+  twitterCards = true
+  schema = true
+
+[build]
+  transpiler = "auto"
+  sourceMap = true
+
+[banner]
+  enable = true
+  text = "Every control and evidence requirement marked **TODO: verify against spec PDF** must be confirmed against the current Microsoft-issued requirements document before you submit."
+  linkLabel = "Read the overview"
+  linkUrl = "docs/overview/"
+  icon = "warning"
+  dismissible = true
+  key = "spec-pdf-2026"
