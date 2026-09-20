@@ -37,12 +37,13 @@ def main() -> int:
         if expected == 0:
             continue
         rel = md_path.relative_to(CONTENT_DIR).with_suffix("")
-        html_candidates = [
-            PUBLIC_DIR / "docs" / rel.relative_to("docs") / "index.html" if rel.parts[0] == "docs" else None,
-            PUBLIC_DIR / rel / "index.html",
-        ]
-        html_path = next((p for p in html_candidates if p and p.exists()), None)
-        if html_path is None:
+        # Hugo renders a section's _index.md as the directory's own
+        # index.html (e.g. docs/module-a/_index.md -> public/docs/module-a/
+        # index.html), not a nested "_index" subdirectory. Map to the parent
+        # directory - and to the site root for the top-level _index.md.
+        rel_dir = rel.parent if rel.name == "_index" else rel
+        html_path = PUBLIC_DIR / rel_dir / "index.html" if str(rel_dir) != "." else PUBLIC_DIR / "index.html"
+        if not html_path.exists():
             failures.append(f"{md_path}: no built HTML found to verify against")
             continue
         html = html_path.read_text(encoding="utf-8")
