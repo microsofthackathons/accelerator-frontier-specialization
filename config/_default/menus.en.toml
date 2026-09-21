@@ -9,7 +9,7 @@
   weight = 10
 
 [[main]]
-  name = "Requirements"
+  name = "Prerequisites"
   pageRef = "/docs/requirements"
   weight = 20
 
@@ -24,31 +24,83 @@
 
   [[main]]
     parent = "Controls"
-    name = "Module A - General"
-    pageRef = "/docs/module-a"
+    name = "All eight controls"
+    pageRef = "/docs/controls"
     weight = 10
 
   [[main]]
     parent = "Controls"
-    name = "Module B - Frontier technology delivery"
-    pageRef = "/docs/module-b"
+    name = "1.1 Cross-Product Agentic Solution"
+    pageRef = "/docs/controls/1-1-cross-product-agentic-solution"
     weight = 20
+
+  [[main]]
+    parent = "Controls"
+    name = "2.1 Foundry & GitHub Copilot"
+    pageRef = "/docs/controls/2-1-foundry-orchestration-copilot"
+    weight = 30
+
+  [[main]]
+    parent = "Controls"
+    name = "3.1 Agent Identity & Access"
+    pageRef = "/docs/controls/3-1-agent-identity-access-design"
+    weight = 40
+
+  [[main]]
+    parent = "Controls"
+    name = "3.2 Data Boundary & Protection"
+    pageRef = "/docs/controls/3-2-data-boundary-protection-design"
+    weight = 50
+
+  [[main]]
+    parent = "Controls"
+    name = "3.3 Secure Build & Guardrails"
+    pageRef = "/docs/controls/3-3-secure-build-practices-guardrails"
+    weight = 60
+
+  [[main]]
+    parent = "Controls"
+    name = "4.1 Identity Governance & Registry"
+    pageRef = "/docs/controls/4-1-identity-governance-lifecycle-registry"
+    weight = 70
+
+  [[main]]
+    parent = "Controls"
+    name = "4.2 Data Protection Policy"
+    pageRef = "/docs/controls/4-2-data-protection-policy-implementation"
+    weight = 80
+
+  [[main]]
+    parent = "Controls"
+    name = "4.3 Threat Detection & SecOps"
+    pageRef = "/docs/controls/4-3-threat-detection-security-operations"
+    weight = 90
 
   [[main]]
     parent = "Controls"
     name = "Evidence tracker"
     pageRef = "/docs/evidence-tracker"
-    weight = 30
+    weight = 100
+
+[[main]]
+  name = "Architectures"
+  pageRef = "/docs/architectures"
+  weight = 50
+
+[[main]]
+  name = "References"
+  pageRef = "/docs/references"
+  weight = 55
 
 [[main]]
   name = "Engagement playbook"
   pageRef = "/docs/engagement"
-  weight = 50
+  weight = 60
 
 [[main]]
   name = "FAQ"
   pageRef = "/docs/faq"
-  weight = 60
+  weight = 70
 
 [[footer]]
   name = "Audit"
@@ -61,7 +113,12 @@
 
   [[footer]]
     parent = "Audit"
-    name = "Pre-qualification requirements"
+    name = "Glossary"
+    pageRef = "/docs/glossary"
+
+  [[footer]]
+    parent = "Audit"
+    name = "Prerequisites & applying"
     pageRef = "/docs/requirements"
 
   [[footer]]
@@ -71,8 +128,8 @@
 
   [[footer]]
     parent = "Audit"
-    name = "Evidence tracker"
-    pageRef = "/docs/evidence-tracker"
+    name = "Scoring considerations"
+    pageRef = "/docs/scoring"
 
 [[footer]]
   name = "Controls"
@@ -80,17 +137,27 @@
 
   [[footer]]
     parent = "Controls"
-    name = "Module A - General requirements"
-    pageRef = "/docs/module-a"
+    name = "All eight controls"
+    pageRef = "/docs/controls"
 
   [[footer]]
     parent = "Controls"
-    name = "Module B - Frontier technology delivery"
-    pageRef = "/docs/module-b"
+    name = "Evidence tracker"
+    pageRef = "/docs/evidence-tracker"
 
 [[footer]]
   name = "Delivery"
   weight = 30
+
+  [[footer]]
+    parent = "Delivery"
+    name = "Reference architectures"
+    pageRef = "/docs/architectures"
+
+  [[footer]]
+    parent = "Delivery"
+    name = "Standards and references"
+    pageRef = "/docs/references"
 
   [[footer]]
     parent = "Delivery"

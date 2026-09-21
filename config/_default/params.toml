@@ -4,14 +4,17 @@
 # -----------------------------------------------------------------------------
 
 brand = "Microsoft"
-product = "Frontier Specialization"
-tagline = "Partner enablement for frontier AI and emerging technology engagements"
-description = "Partner enablement guide for the Frontier Advanced Specialization audit and customer engagements."
+product = "Frontier Partner Specialization"
+tagline = "Partner enablement for building, securing, governing, and operating AI agents at enterprise scale"
+description = "Partner enablement guide for the Frontier Partner Specialization audit and the customer engagements that evidence it."
 keywords = [
-  "frontier AI",
-  "emerging technology",
-  "innovation",
-  "Advanced Specialization",
+  "agentic AI",
+  "AI agents",
+  "Microsoft Foundry",
+  "GitHub Copilot",
+  "agent security",
+  "agent governance",
+  "Frontier Partner Specialization",
   "Microsoft partner",
   "audit",
 ]
@@ -73,9 +76,9 @@ contentWidth = "100ch"
 
 [banner]
   enable = true
-  text = "Every control and evidence requirement marked **TODO: verify against spec PDF** must be confirmed against the current Microsoft-issued requirements document before you submit."
+  text = "This guide reflects checklist **V1.0, active 22 Jul – 31 Dec 2026**. You are audited against the version live on your audit date - always confirm against the current Microsoft-issued document."
   linkLabel = "Read the overview"
   linkUrl = "docs/overview/"
-  icon = "warning"
+  icon = "info"
   dismissible = true
-  key = "spec-pdf-2026"
+  key = "checklist-v1-0-2026"

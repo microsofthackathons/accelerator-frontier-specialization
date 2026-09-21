@@ -1,0 +1,49 @@
+{{- /*
+  architecture-matrix
+
+  Renders the comparison table for the architecture reference pages by reading
+  their front matter, so adding a new architecture page is the only step needed
+  to extend the matrix - no table has to be edited by hand.
+
+  Front matter consumed (see archetypes/architecture.md):
+    archShape     string  - the shape of the design, e.g. "Single agent"
+    archStatus    string  - Microsoft's own maturity label for the source
+    archControls  list    - control IDs the architecture helps evidence
+    archFit       string  - one-line "reach for this when ..." summary
+
+  Usage, from a section's _index.md:  {{< architecture-matrix >}}
+*/ -}}
+{{- $pages := .Page.Pages -}}
+{{- if not $pages -}}
+  {{- with site.GetPage "/docs/architectures" -}}
+    {{- $pages = .Pages -}}
+  {{- end -}}
+{{- end -}}
+{{- with $pages -}}
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Architecture</th>
+        <th scope="col">Shape</th>
+        <th scope="col">Microsoft's maturity label</th>
+        <th scope="col">Helps evidence</th>
+        <th scope="col">Reach for it when</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{- range .ByWeight }}
+      <tr>
+        <td><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></td>
+        <td>{{ with .Params.archShape }}{{ . }}{{ else }}&mdash;{{ end }}</td>
+        <td>{{ with .Params.archStatus }}{{ . }}{{ else }}&mdash;{{ end }}</td>
+        <td>{{ with .Params.archControls }}{{ delimit . ", " }}{{ else }}&mdash;{{ end }}</td>
+        <td>{{ with .Params.archFit }}{{ . }}{{ else }}&mdash;{{ end }}</td>
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+</div>
+{{- else -}}
+{{- warnf "architecture-matrix: no pages found to build the matrix from" -}}
+{{- end -}}
