@@ -36,4 +36,4 @@ Build your unique selling points into the accelerator: industry expertise, speci
 
 Mature the accelerator with each engagement by incorporating customer feedback, delivery lessons, reusable evidence patterns, and changes to Microsoft products or audit requirements. Keep your sales collateral, reference architectures, and delivery documentation aligned as the offering evolves, and selectively bring relevant upstream improvements into your fork.
 
-The result should be **your offering, supported by your accelerator**: differentiated in the market, repeatable in delivery, and easier to evidence during audits.
+The result should be **your offering, supported by this accelerator**: differentiated in the market, repeatable in delivery, and easier to evidence during audits.
